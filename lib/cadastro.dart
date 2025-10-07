@@ -94,7 +94,8 @@ class Cadastro extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16.0,),
-                TextField(
+                TextFormField(
+                  controller: _bairroController,
                   decoration: InputDecoration(
                     labelText: 'Bairro',
                     border: OutlineInputBorder(),
