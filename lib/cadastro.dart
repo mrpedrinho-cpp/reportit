@@ -13,6 +13,7 @@ class Cadastro extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("✅Tela de Cadastro");
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reportit'),
@@ -106,15 +107,13 @@ class Cadastro extends StatelessWidget {
                 ElevatedButton(onPressed: (){
                   if(_formKey.currentState!.validate()){
                     showDialog(context: context, builder: (context) {
+                      print("✅Aviso de Cadastro realizado com sucesso!");
                       return AlertDialog(
                         title: Text("Cadastro realizado com sucesso!"),
                         actions: [
                           TextButton(
                             onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(builder: (context) => Login()),
-                              );
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => Login()));
                             },
                             child: Text("OK"),
                           ),

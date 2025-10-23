@@ -9,6 +9,7 @@ class Login extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("✅Tela de Login");
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reportit'),
