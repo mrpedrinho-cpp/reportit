@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reportit/login.dart';
 
 class Cadastro extends StatelessWidget {
   final _formKey = GlobalKey<FormState>();
@@ -104,7 +105,22 @@ class Cadastro extends StatelessWidget {
                 const SizedBox(height: 16.0,),
                 ElevatedButton(onPressed: (){
                   if(_formKey.currentState!.validate()){
-                    Navigator.pop(context);
+                    showDialog(context: context, builder: (context) {
+                      return AlertDialog(
+                        title: Text("Cadastro realizado com sucesso!"),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (context) => Login()),
+                              );
+                            },
+                            child: Text("OK"),
+                          ),
+                        ],
+                      );
+                    });
                   }
                 }, child: Text("Cadastrar"))
               ],
