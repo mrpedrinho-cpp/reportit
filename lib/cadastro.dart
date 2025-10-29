@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:reportit/login.dart';
+import 'database_helper.dart';
 
 class Cadastro extends StatelessWidget {
   final _formKey = GlobalKey<FormState>();
@@ -106,6 +107,15 @@ class Cadastro extends StatelessWidget {
                 const SizedBox(height: 16.0,),
                 ElevatedButton(onPressed: (){
                   if(_formKey.currentState!.validate()){
+                    DatabaseHelper.instance.cadastrarUsuario({
+                      'nome': _nomeController.text,
+                      'email': _emailController.text,
+                      'senha': _senhaController.text,
+                      'cidade': _cidadeController.text,
+                      'bairro': _bairroController.text,
+                      'criado_em': DateTime.now().toIso8601String(),
+                      'admin': 0
+                    });
                     showDialog(context: context, builder: (context) {
                       print("✅Aviso de Cadastro realizado com sucesso!");
                       return AlertDialog(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'database_helper.dart';
 import 'cadastro.dart';
+import 'denuncias.dart';
 
 class Login extends StatelessWidget {
   final _formKey = GlobalKey<FormState>();
@@ -28,6 +30,7 @@ class Login extends StatelessWidget {
               ),
               const SizedBox(height: 16.0),
               TextField(
+                controller: _emailController,
                 decoration: InputDecoration(
                   labelText: 'Email',
                   border: OutlineInputBorder(),
@@ -35,6 +38,7 @@ class Login extends StatelessWidget {
               ),
               const SizedBox(height: 16.0),
               TextField(
+                controller: _passwordController,
                 obscureText: true,
                 decoration: InputDecoration(
                   labelText: 'Senha',
@@ -44,7 +48,29 @@ class Login extends StatelessWidget {
               const SizedBox(height: 24.0),
               ElevatedButton(
                 onPressed: () {
-                  // Logica de login aqui
+                  final email = _emailController.text;
+                  final senha = _passwordController.text;
+                  DatabaseHelper.instance.loginUsuario(email, senha).then((result) {
+                    if (result != null) {
+                      final usuarioId = result['id'] as int;
+                      if (result['admin'] == 1) {
+                        // Login de administrador
+                      }
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Denuncias(usuarioId: usuarioId),
+                        ),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Email ou senha incorretos'),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    }
+                  });
                 },
                 child: const Text('Entrar'),
               ),

@@ -120,6 +120,28 @@ class DatabaseHelper {
     }
   }
 
+  // Cadastra um novo usuário
+  Future<int> cadastrarUsuario(Map<String, dynamic> usuario) async {
+    final db = await instance.database;
+    return await db.insert('usuarios', usuario);
+  }
+
+  // Login de usuário
+  Future<Map<String, dynamic>?> loginUsuario(String email, String senha) async {
+    final db = await instance.database;
+    final result = await db.query(
+      'usuarios',
+      where: 'email = ? AND senha = ?',
+      whereArgs: [email, senha],
+    );
+
+    if (result.isNotEmpty) {
+      return result.first;
+    } else {
+      return null;
+    }
+  }
+
   Future close() async {
     final db = await instance.database;
     db.close();
