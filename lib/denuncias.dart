@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'database_helper.dart';
+import 'cadastro_denuncia.dart';
 
 class Denuncias extends StatelessWidget {
   final int usuarioId;
@@ -17,6 +19,12 @@ class Denuncias extends StatelessWidget {
           'Denúncias',
           style: TextStyle(fontSize: 24),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(context, MaterialPageRoute(builder: (context) => CadastroDenuncia(usuarioId: usuarioId)),);
+        },
+        child: const Icon(Icons.add),
       ),
     );
   }

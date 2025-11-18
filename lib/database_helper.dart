@@ -27,10 +27,17 @@ class DatabaseHelper {
 
     return await openDatabase(
       path,
-      version: 3,
+      version: 5,
       onCreate: _createDB,
+      onUpgrade: _upgradeDB
     );
   }
+
+  Future _upgradeDB(Database db, int oldVersion, int newVersion) async {
+  if (oldVersion < 5) {
+    await db.execute("ALTER TABLE denuncias ADD COLUMN endereco TEXT;");
+  }
+}
 
   // Criação das tabelas
   Future _createDB(Database db, int version) async {
@@ -63,6 +70,7 @@ class DatabaseHelper {
         usuario_id INTEGER,
         categoria_id INTEGER,
         titulo TEXT,
+        endereco TEXT,
         descricao TEXT,
         latitude REAL,
         longitude REAL,
@@ -126,6 +134,12 @@ class DatabaseHelper {
     return await db.insert('usuarios', usuario);
   }
 
+  //Cadastrar denuncia
+  Future<int> cadastrarDenuncia(Map<String, dynamic> denuncia) async {
+    final db = await instance.database;
+    return await db.insert('denuncias', denuncia);
+  }
+
   // Login de usuário
   Future<Map<String, dynamic>?> loginUsuario(String email, String senha) async {
     final db = await instance.database;
@@ -141,6 +155,13 @@ class DatabaseHelper {
       return null;
     }
   }
+
+  // Buscar categorias
+  Future<List<Map<String, dynamic>>> getCategorias() async {
+    final db = await instance.database;
+    return await db.query('categorias');
+  }
+
 
   Future close() async {
     final db = await instance.database;
