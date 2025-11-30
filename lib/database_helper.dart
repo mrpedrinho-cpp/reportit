@@ -29,7 +29,7 @@ class DatabaseHelper {
       path,
       version: 5,
       onCreate: _createDB,
-      onUpgrade: _upgradeDB
+      //onUpgrade: _upgradeDB
     );
   }
 
@@ -162,6 +162,11 @@ class DatabaseHelper {
     return await db.query('categorias');
   }
 
+  // Buscar denúncias
+  Future<List<Map<String, dynamic>>> getDenuncias() async {
+    final db = await instance.database;
+    return await db.query('denuncias');
+  }
 
   Future close() async {
     final db = await instance.database;

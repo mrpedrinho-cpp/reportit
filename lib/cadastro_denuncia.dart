@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'database_helper.dart';
+import 'denuncias.dart';
 
 class CadastroDenuncia extends StatefulWidget {
   final int usuarioId;
@@ -158,6 +159,8 @@ class _CadastroDenunciaState extends State<CadastroDenuncia> {
                             });
 
                             print("usuario_id: ${widget.usuarioId} \n categoria_id: $categoriaSelecionada \n titulo: ${_tituloController.text} \n endereco: ${_enderecoController.text} \n descricao: ${_descricaoController.text}");
+
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => Denuncias(usuarioId: widget.usuarioId)),);
                           }
                         },
                         child: const Text("Registrar Denúncia"),
