@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -166,6 +165,16 @@ class DatabaseHelper {
   Future<List<Map<String, dynamic>>> getDenuncias() async {
     final db = await instance.database;
     return await db.query('denuncias');
+  }
+
+  Future<List<Map<String, dynamic>>> getDenuncia(int id) async {
+    final db = await instance.database;
+    return await db.query('denuncias', where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<int> atualizarDenuncia(int id, Map<String, dynamic> denuncia) async {
+    final db = await instance.database;
+    return await db.update('denuncias', denuncia, where: 'id = ?', whereArgs: [id]);
   }
 
   Future close() async {

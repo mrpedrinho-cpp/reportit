@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'database_helper.dart';
 import 'cadastro_denuncia.dart';
+import 'editar_denuncia.dart';
 
 class Denuncias extends StatelessWidget {
   final int usuarioId;
@@ -61,6 +62,20 @@ class Denuncias extends StatelessWidget {
                 title: Text("$titulo ($categoriaNome)"),
                 subtitle: Text("$descricao - $endereco"),
                 isThreeLine: true,
+                trailing: IconButton(
+                  icon: const Icon(Icons.edit_rounded),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => EditarDenuncia(
+                          usuarioId: usuarioId,
+                          denunciaId: denuncia['id'],
+                        ),
+                      ),
+                    );
+                  },
+                ),
               );
             },
           );
