@@ -153,7 +153,7 @@ class _CadastroDenunciaState extends State<CadastroDenuncia> {
                               'latitude': 0.0,
                               'longitude': 0.0,
                               'foto': '',
-                              'status': 'pendente',
+                              'status': 'Pendente',
                               'criado_em': DateTime.now().toString(),
                               'atualizado_em': DateTime.now().toString(),
                             });

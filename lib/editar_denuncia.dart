@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'database_helper.dart';
 import 'denuncias.dart';
+import 'denuncias_admin.dart';
 
 class EditarDenuncia extends StatefulWidget {
   final int denunciaId;
@@ -53,6 +54,17 @@ class _EditarDenunciaState extends State<EditarDenuncia> {
     });
   }
 
+  Future<void> deletar() async {
+    final db = DatabaseHelper.instance;
+    await db.deletarDenuncia(widget.denunciaId);
+
+      Navigator.push(context, MaterialPageRoute(
+        builder: (context) => DenunciasAdmin(usuarioId: widget.usuarioId),
+      ));
+      return;
+    
+  }
+
   Future<void> salvar() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -68,6 +80,14 @@ class _EditarDenunciaState extends State<EditarDenuncia> {
     };
 
     await db.atualizarDenuncia(widget.denunciaId, dados);
+
+    // se for admin, volta para DenunciasAdmin
+    if (widget.usuarioId == 1) {
+      Navigator.push(context, MaterialPageRoute(
+        builder: (context) => DenunciasAdmin(usuarioId: widget.usuarioId),
+      ));
+      return;
+    }
 
     Navigator.push(context, MaterialPageRoute(
       builder: (context) => Denuncias(usuarioId: widget.usuarioId),
@@ -165,6 +185,17 @@ class _EditarDenunciaState extends State<EditarDenuncia> {
                   ElevatedButton(
                     onPressed: salvar,
                     child: const Text("Salvar alterações"),
+                  ),
+
+                  const SizedBox(height: 190),
+
+                  ElevatedButton(
+                    onPressed: deletar,
+                    child: const Text("Deletar denúncia"),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 202, 13, 0),
+                      foregroundColor: Colors.white,
+                    ),
                   ),
                 ],
               ),

@@ -55,27 +55,14 @@ class Denuncias extends StatelessWidget {
               final descricao = denuncia['descricao'] ?? 'Sem descrição';
               final categoriaId = denuncia['categoria_id'];
               final endereco = denuncia['endereco'] ?? 'Sem endereço';
+              final status = denuncia['status'] ?? 'Sem status';
 
               final categoriaNome = categorias[categoriaId] ?? "Categoria desconhecida";
 
               return ListTile(
                 title: Text("$titulo ($categoriaNome)"),
-                subtitle: Text("$descricao - $endereco"),
+                subtitle: Text("$descricao \n$endereco \n$status"),
                 isThreeLine: true,
-                trailing: IconButton(
-                  icon: const Icon(Icons.edit_rounded),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => EditarDenuncia(
-                          usuarioId: usuarioId,
-                          denunciaId: denuncia['id'],
-                        ),
-                      ),
-                    );
-                  },
-                ),
               );
             },
           );

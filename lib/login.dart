@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'database_helper.dart';
 import 'cadastro.dart';
 import 'denuncias.dart';
+import 'denuncias_admin.dart';
 
 class Login extends StatelessWidget {
   final _formKey = GlobalKey<FormState>();
@@ -53,8 +54,16 @@ class Login extends StatelessWidget {
                   DatabaseHelper.instance.loginUsuario(email, senha).then((result) {
                     if (result != null) {
                       final usuarioId = result['id'] as int;
-                      if (result['admin'] == 1) {
-                        // Login de administrador
+                      final isAdmin = result['admin'] == 1;
+
+                      if (isAdmin) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => DenunciasAdmin(usuarioId: usuarioId),
+                          ),
+                        );
+                        return;
                       }
                       Navigator.push(
                         context,

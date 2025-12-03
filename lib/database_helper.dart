@@ -155,6 +155,11 @@ class DatabaseHelper {
     }
   }
 
+  Future<int> deletarDenuncia(int id) async {
+    final db = await instance.database;
+    return await db.delete('denuncias', where: 'id = ?', whereArgs: [id]);
+  }
+
   // Buscar categorias
   Future<List<Map<String, dynamic>>> getCategorias() async {
     final db = await instance.database;
